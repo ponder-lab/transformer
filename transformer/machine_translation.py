@@ -38,7 +38,7 @@ class CustomLoss(tf.keras.losses.Loss):
         super().__init__(*args, **kwargs)
         self.mask_val = mask_val
 
-    @tf.function
+    @tf.function(input_signature=[tf.TensorSpec(shape=(None, None), dtype=tf.int32), tf.TensorSpec(shape=None, dtype=tf.float32)])
     def call(self, y_true, y_pred):
         ans = tf.keras.backend.sparse_categorical_crossentropy(
             y_true, y_pred, from_logits=True, axis=-1)
